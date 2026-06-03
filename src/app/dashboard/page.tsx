@@ -7,7 +7,7 @@ import {
   Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend
 } from "recharts";
 
-const FASTAPI_URL = "http://localhost:8000";
+const FASTAPI_URL = "https://nexusbi-backend.onrender.com";
 
 const COLORS = ["#0ea5e9", "#6366f1", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
 
