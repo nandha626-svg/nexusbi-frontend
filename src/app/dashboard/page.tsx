@@ -77,11 +77,12 @@ export default function Dashboard() {
       };
       setMessages(prev => [...prev, aiMsg]);
       setActiveTab(prev => ({ ...prev, [aiMsg.id]: "chart" }));
-    } catch {
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : String(err);
       const errMsg: Message = {
         id: Date.now() + 1,
         type: "ai",
-        error: "Could not connect to backend. Make sure FastAPI is running on port 8000.",
+        error: `Backend error: ${errorMessage}`,
         timestamp: new Date().toLocaleTimeString()
       };
       setMessages(prev => [...prev, errMsg]);
